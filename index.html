@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подбор ПК — PC BUILDER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=benzin@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080809;--panel:rgba(20,20,23,.88);--line:rgba(255,255,255,.09);--text:#f5f5f7;--muted:#9b9ba5;--red:#ff303d;--red2:#c90d25;--red-soft:rgba(255,48,61,.12);--radius:22px;--shadow:0 24px 80px rgba(0,0,0,.45)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Benzin,Manrope,sans-serif;font-weight:700;background:radial-gradient(ellipse at 12% 8%,rgba(201,13,37,.22),transparent 32%),radial-gradient(ellipse at 88% 82%,rgba(255,48,61,.10),transparent 30%),linear-gradient(145deg,#080809 0%,#101013 52%,#080809 100%);overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+button{font-family:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:28px 0 60px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:44px}.brand{display:flex;align-items:center;gap:12px;font-family:Benzin,Manrope,sans-serif;font-weight:700;letter-spacing:-.7px;font-size:21px;background:transparent;border:0;color:var(--text);padding:0;cursor:pointer}.brand span:last-child{color:var(--red)}.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),#8b0015);box-shadow:0 8px 25px rgba(255,48,61,.25);font-size:20px;color:white}.top-label{color:#777780;font-size:11px;font-weight:800;letter-spacing:2px}
+.hero{text-align:center;margin:0 auto 34px;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(255,48,61,.25);background:var(--red-soft);border-radius:999px;color:#ff7a83;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+h1{font:700 clamp(36px,6vw,68px)/1.03 Benzin,Manrope,sans-serif;letter-spacing:-2.5px;margin:22px 0 16px}h1 .accent{color:var(--red);text-shadow:0 0 34px rgba(255,48,61,.2)}.subtitle{color:var(--muted);font-size:15px;line-height:1.75;max-width:600px;margin:auto}
+.progress{display:flex;align-items:center;justify-content:center;gap:10px;margin:34px 0 28px}.progress-step{display:flex;align-items:center;gap:9px;color:#66666f;font-size:12px;font-weight:700}.progress-step .num{width:28px;height:28px;border:1px solid #33333a;border-radius:50%;display:grid;place-items:center;font-size:11px}.progress-step.active{color:white}.progress-step.active .num{background:var(--red);border-color:var(--red);box-shadow:0 0 20px rgba(255,48,61,.22)}.progress-step.done .num{color:var(--red);border-color:var(--red)}.progress-line{width:clamp(22px,5vw,60px);height:1px;background:#33333a}
+.page{display:none;animation:rise .35s ease both}.page.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section-head{text-align:center;margin-bottom:26px}.section-head h2{font:700 28px Benzin,Manrope,sans-serif;letter-spacing:-.8px;margin:0 0 9px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.task-card{cursor:pointer;text-align:left;color:inherit;border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:linear-gradient(145deg,rgba(28,28,32,.95),rgba(15,15,18,.95));min-height:230px;position:relative;overflow:hidden;transition:.22s}.task-card:hover{transform:translateY(-5px);border-color:rgba(255,48,61,.55);box-shadow:0 20px 45px rgba(0,0,0,.28)}.task-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:var(--red-soft);color:#ff5964;font-size:25px;margin-bottom:24px;border:1px solid rgba(255,48,61,.15)}.task-card h3{font:700 20px Benzin,Manrope,sans-serif;margin:0 0 10px}.task-card p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}.task-arrow{position:absolute;right:23px;top:25px;color:#6f6f78;font-size:20px}
+.custom-build-entry{max-width:700px;margin:22px auto 0;border:1px solid rgba(255,48,61,.24);border-radius:20px;padding:20px 22px;background:linear-gradient(110deg,rgba(255,48,61,.09),rgba(20,20,23,.88) 55%);display:flex;align-items:center;justify-content:space-between;gap:18px}.custom-build-entry h3{font:700 16px Benzin,Manrope,sans-serif;margin:0 0 6px}.custom-build-entry p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.panel,.dev-panel{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,5vw,38px);background:linear-gradient(145deg,rgba(24,24,28,.96),rgba(13,13,16,.96));box-shadow:var(--shadow)}.chosen-task{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,48,61,.22);background:var(--red-soft);color:#ff7a83;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:800;margin-bottom:18px}.budget-label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px;font-size:13px;font-weight:700}.budget-value{color:var(--red);font:700 22px Benzin,Manrope,sans-serif}input[type=range]{width:100%;accent-color:var(--red);cursor:pointer}.range-ends{display:flex;justify-content:space-between;color:#777780;font-size:11px;margin-top:8px}.budget-presets{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.preset{border:1px solid var(--line);background:#19191d;color:#b8b8c0;padding:10px 14px;border-radius:12px;cursor:pointer;font:700 11px Benzin,Manrope,sans-serif;transition:.18s}.preset:hover,.preset.active{border-color:var(--red);background:var(--red-soft);color:#ff7a83}
+.button-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}.btn{border:0;cursor:pointer;border-radius:13px;padding:14px 20px;font:800 12px Benzin,Manrope,sans-serif;letter-spacing:.3px;transition:.2s}.btn-primary{color:white;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 25px rgba(255,48,61,.18)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,48,61,.28)}.btn-ghost{background:transparent;color:#a5a5ad;border:1px solid var(--line)}.btn-ghost:hover{border-color:#55555e;color:white}
+.results-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:18px}.results-top h2{font:700 clamp(24px,4vw,34px) Benzin,Manrope,sans-serif;margin:0 0 8px;letter-spacing:-1px}.results-top p{margin:0;color:var(--muted);font-size:12px}.count-pill{white-space:nowrap;color:#ff7a83;background:var(--red-soft);border:1px solid rgba(255,48,61,.2);padding:9px 12px;border-radius:999px;font-size:11px;font-weight:800}
+.over-budget-top{margin:0 0 16px;border:1px dashed rgba(255,179,107,.35);border-radius:14px;padding:11px 13px;background:rgba(255,179,107,.05);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.over-budget-top .over-budget-text{font-size:11px;line-height:1.55;color:#ffcf9a}
+.over-budget-top .over-budget-text b{color:#ffcf5c}
+.over-budget-btn{border:1px solid rgba(255,179,107,.45);background:rgba(255,179,107,.1);color:#ffcf9a;padding:9px 13px;border-radius:11px;cursor:pointer;font:800 11px Benzin,Manrope,sans-serif;transition:.18s;white-space:nowrap}
+.over-budget-btn:hover{border-color:#ffcf5c;color:#fff;background:rgba(255,179,107,.18)}
+.build-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.build-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(25,25,29,.98),rgba(15,15,18,.98));padding:22px;transition:.2s;position:relative;overflow:hidden}.build-card:hover{border-color:rgba(255,48,61,.38);transform:translateY(-3px)}.build-card.featured{border-color:rgba(255,48,61,.42)}.build-card.featured:before{content:'РЕКОМЕНДУЕМ';position:absolute;top:0;right:0;background:var(--red);color:white;padding:7px 12px;border-radius:0 19px 0 12px;font-size:8px;font-weight:900;letter-spacing:1px}.build-card.over-budget{border-color:rgba(255,179,107,.45);background:linear-gradient(145deg,rgba(35,30,22,.98),rgba(20,18,14,.98))}.build-card.over-budget:before{content:'ЧУТЬ ДОРОЖЕ';background:linear-gradient(135deg,#c9a227,#ffcf5c);color:#1a1a1f;padding:7px 12px;border-radius:0 19px 0 12px;font-size:8px;font-weight:900;letter-spacing:1px;position:absolute;top:0;right:0}
+.build-name{font:700 17px Benzin,Manrope,sans-serif;margin:0 0 8px;padding-right:70px}.build-description{color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 18px}.build-price{font:700 25px Benzin,Manrope,sans-serif;color:white;margin-bottom:17px}.build-price small{color:#888891;font:600 10px Benzin,Manrope,sans-serif}.build-price.over{color:#ffcf5c}.build-price .over-note{display:block;font:700 10px Benzin,Manrope,sans-serif;color:#ffcf5c;margin-top:4px}.parts{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.parts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.045);font-size:10px;line-height:1.5}.parts li span:first-child{color:#777780;flex-shrink:0}.parts li span:last-child{color:#d5d5dc;text-align:right}.build-note{margin-top:14px;padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.035);color:#8d8d96;font-size:10px;line-height:1.6}.empty{border:1px dashed #45454d;border-radius:18px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}.empty strong{display:block;color:white;margin-bottom:8px}
+.build-actions{display:flex;gap:8px;margin-top:14px}.build-edit{flex:1;border:1px solid rgba(255,48,61,.28);background:var(--red-soft);color:#ff8b93;padding:11px 12px;border-radius:12px;cursor:pointer;font:800 11px Benzin,Manrope,sans-serif;transition:.18s}.build-edit:hover{border-color:var(--red);color:white;background:rgba(255,48,61,.2)}.build-save{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cfcfd6;padding:11px 12px;border-radius:12px;cursor:pointer;font:800 11px Benzin,Manrope,sans-serif;transition:.18s}.build-save:hover{border-color:#6b6b75;color:white}
+footer{margin-top:42px;display:flex;justify-content:space-between;gap:18px;color:#62626b;font-size:10px;line-height:1.6;border-top:1px solid rgba(255,255,255,.06);padding-top:18px}
+@media(max-width:760px){.custom-build-entry{align-items:flex-start;flex-direction:column}.task-grid{grid-template-columns:1fr}.task-card{min-height:auto}.task-icon{margin-bottom:16px}.build-grid{grid-template-columns:1fr}header{margin-bottom:32px}.top-label{display:none}.results-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.wrap{width:calc(100% - 24px);padding-top:18px}h1{letter-spacing:-1.5px}.progress-step{font-size:0;gap:0}.progress-step .num{font-size:11px}.panel{padding:20px 16px}.button-row{align-items:stretch}.btn{padding:13px 14px}footer{flex-direction:column}}
+
+.builder-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:16px;align-items:start}
+.builder-panel,.builder-summary{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(25,25,29,.98),rgba(14,14,17,.98));padding:22px}
+.builder-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.builder-hint{font-size:10px;color:#777780}
+.builder-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.part-field{padding:13px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(255,255,255,.025);min-width:0}
+.part-label{display:flex;align-items:center;gap:6px;color:#bdbdc5;font-size:11px;font-weight:800;margin-bottom:9px}
+.part-label .help{position:relative;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#cfcfd6;font-size:9px;cursor:help;flex-shrink:0;line-height:1}
+.part-label .help:hover,.part-label .help:focus{outline:none;border-color:var(--red);color:#ff8b93;background:var(--red-soft)}
+.part-label .help .tip{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:220px;max-width:70vw;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,48,61,.3);background:#1a1a1f;color:#e6e6ec;font-size:10px;line-height:1.55;font-weight:600;text-align:left;z-index:30;box-shadow:0 14px 34px rgba(0,0,0,.5);pointer-events:none}
+.part-label .help:hover .tip,.part-label .help:focus .tip{display:block}
+.part-field select{width:100%;min-width:0;padding:11px 30px 11px 11px;border:1px solid #393940;border-radius:10px;background:#151519;color:#f5f5f7;font:600 11px Benzin,Manrope,sans-serif;outline:none}
+.part-field select:focus{border-color:var(--red)}.part-price{display:block;color:#ff7a83;font-size:10px;margin-top:8px}
+.compat-box{margin-top:15px;padding:14px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(255,255,255,.025);font-size:11px;line-height:1.7;color:#bcbcc4}
+.compat-box strong{display:block;color:#f5f5f7;margin-bottom:4px}.compat-ok{color:#8ee0ad}.compat-warn{color:#ffb36b}
+.builder-summary{position:sticky;top:16px}.summary-kicker{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#ff7a83}.builder-summary h3{font:700 20px Benzin,Manrope,sans-serif;margin:9px 0 12px}.summary-price{font:700 29px Benzin,Manrope,sans-serif;color:white}.summary-caption{font-size:10px;line-height:1.6;color:var(--muted);margin:5px 0 18px}
+.summary-parts{border-top:1px solid var(--line)}.summary-part{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:10px;line-height:1.5}.summary-part span:first-child{color:#777780}.summary-part span:last-child{text-align:right;color:#dedee4}
+.summary-copy{width:100%;margin-top:16px}.summary-foot{font-size:9px;line-height:1.6;color:#777780;margin:13px 0 0}
+@media(max-width:760px){.builder-layout{grid-template-columns:1fr}.builder-summary{position:static}.builder-fields{grid-template-columns:1fr}.builder-panel,.builder-summary{padding:17px}.builder-topline{align-items:flex-start;flex-direction:column}}
+
+.build-warning-banner{margin:0 auto 14px;max-width:1120px;padding:11px 13px;border:1px solid rgba(255,179,107,.35);border-radius:12px;background:rgba(255,179,107,.08);color:#ffcf9a;font-size:10px;line-height:1.6;display:none}
+.build-warning-banner.visible{display:block}
+.summary-warning{margin:8px 0 0;padding:8px 10px;border:1px solid rgba(255,179,107,.28);border-radius:10px;background:rgba(255,179,107,.07);color:#ffcf9a;font-size:9px;line-height:1.55}
+
+.compat-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:11px 13px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.025)}
+.compat-toggle-label{font-size:11px;color:#cfcfd6;line-height:1.4}
+.compat-toggle-label small{display:block;color:#777780;font-size:9px;margin-top:3px}
+.switch{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch .slider{position:absolute;cursor:pointer;inset:0;background:#2a2a31;border-radius:999px;transition:.2s;border:1px solid #3a3a43}
+.switch .slider:before{content:'';position:absolute;height:16px;width:16px;left:3px;top:3px;background:#9b9ba5;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:rgba(255,48,61,.35);border-color:var(--red)}
+.switch input:checked + .slider:before{transform:translateX(20px);background:var(--red)}
+.part-field select option.compat-yes{color:#8ee0ad}
+.part-field select option.compat-no{color:#8d5a5a}
+.part-field.compat-on{border-color:rgba(142,224,173,.25)}
+.compat-legend{display:none;margin-top:6px;font-size:9px;line-height:1.5;color:#777780}
+.compat-legend.visible{display:block}
+.compat-legend b{color:#8ee0ad;font-weight:700}
+.compat-legend i{color:#c98b6b;font-style:normal}
+
+.power-box{margin:14px 0 0;padding:11px 12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025)}
+.power-head{display:flex;justify-content:space-between;gap:10px;font-size:10px;line-height:1.5;color:#cfcfd6;margin-bottom:7px}
+.power-head b{color:white;font-weight:800}
+.power-head .power-status{white-space:nowrap;font-weight:800}
+.power-track{height:7px;border-radius:999px;background:#1e1e24;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.power-fill{height:100%;border-radius:999px;transition:width .3s,background .3s}
+.power-fill.good{background:linear-gradient(90deg,#2fbf71,#63d58e)}
+.power-fill.mid{background:linear-gradient(90deg,#c9a227,#ffcf5c)}
+.power-fill.bad{background:linear-gradient(90deg,#c90d25,#ff5964)}
+.power-note{margin-top:6px;font-size:9px;line-height:1.5;color:#8d8d96}
+
+.saved-block{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.saved-title{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#ff7a83;font-weight:900;margin-bottom:10px}
+.saved-empty{font-size:10px;color:#777780;line-height:1.6}
+.saved-item{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 11px;margin-bottom:8px;background:rgba(255,255,255,.025)}
+.saved-item-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;color:#dedee4;margin-bottom:6px}
+.saved-item-head b{color:white}.saved-item-price{color:#ff7a83;white-space:nowrap}
+.saved-item-actions{display:flex;gap:6px;flex-wrap:wrap}
+.saved-btn{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cfcfd6;padding:7px 9px;border-radius:9px;cursor:pointer;font:800 9px Benzin,Manrope,sans-serif;transition:.18s}
+.saved-btn:hover{border-color:#6b6b75;color:white}
+.saved-btn.danger:hover{border-color:var(--red);color:#ff8b93}
+
+/* Benzin Bold на всём сайте */
+body, body *:not(i):not(.task-icon):not(.dev-icon):not(.brand-mark){font-family:Benzin,Manrope,sans-serif!important;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><button type="button" class="brand" onclick="showPage(1)" aria-label="На главную — PC BUILDER"><div class="brand-mark">⌁</div>PC <span>BUILDER</span></button><div class="top-label">PC BUILD CONFIGURATOR</div></header>
+<div class="hero"><div class="eyebrow"><span class="dot"></span> умный подбор комплектующих</div><h1>Собери свой ПК.<br><span class="accent">Без лишних затрат.</span></h1><p class="subtitle">Выбери задачу и бюджет — получи несколько вариантов сборок, подобранных под твои потребности.</p></div>
+<div class="progress" aria-label="Этапы подбора"><div class="progress-step active" id="progress1"><span class="num">01</span><span>Задача</span></div><div class="progress-line"></div><div class="progress-step" id="progress2"><span class="num">02</span><span>Бюджет</span></div><div class="progress-line"></div><div class="progress-step" id="progress3"><span class="num">03</span><span>Сборки</span></div></div>
+<section class="page active" id="page1">
+<div class="section-head"><h2>Для чего нужен компьютер?</h2><p>Выбери основной сценарий использования</p></div>
+<div class="task-grid">
+<button class="task-card" onclick="chooseTask('study')"><span class="task-arrow">↗</span><div class="task-icon">▤</div><h3>Учёба и офис</h3><p>Документы, браузер, онлайн-занятия, программирование, офисные задачи и повседневная работа.</p></button>
+<button class="task-card" onclick="chooseTask('work')"><span class="task-arrow">↗</span><div class="task-icon">⌘</div><h3>Работа</h3><p>Многозадачность, обработка фото, монтаж видео и рабочие приложения.</p></button>
+<button class="task-card" onclick="chooseTask('gaming')"><span class="task-arrow">↗</span><div class="task-icon">◈</div><h3>Игры</h3><p>Сборки для комфортного гейминга в популярных играх и современных проектах.</p></button>
+</div>
+<div class="custom-build-entry"><div><h3>Хочу собрать ПК самостоятельно</h3><p>Подбор отдельных комплектующих с проверкой совместимости.</p></div><button class="btn btn-primary" onclick="openBuilderFromMenu()">Открыть ↗</button></div>
+</section>
+<section class="page" id="page2"><div class="section-head"><h2>Определим бюджет</h2><p>Укажи сумму, которую планируешь потратить на системный блок</p></div><div class="panel"><div class="chosen-task" id="chosenTask">● Учёба и офис</div><div class="budget-label"><span>Твой бюджет</span><span class="budget-value" id="budgetValue">60 000 ₽</span></div><input id="budgetRange" type="range" min="25000" max="250000" step="5000" value="60000" oninput="onBudgetRange()"><div class="range-ends"><span>25 000 ₽</span><span>250 000 ₽</span></div><div class="budget-presets"><button class="preset" onclick="setBudget(40000)">40 000 ₽</button><button class="preset active" onclick="setBudget(60000)">60 000 ₽</button><button class="preset" onclick="setBudget(90000)">90 000 ₽</button><button class="preset" onclick="setBudget(150000)">150 000 ₽</button></div><div class="button-row"><button class="btn btn-ghost" onclick="showPage(1)">← Назад</button><button class="btn btn-primary" onclick="showBuilds()">Подобрать сборки ↗</button></div></div></section>
+<section class="page" id="page3"><div class="results-top"><div><h2>Варианты сборок</h2><p id="resultsSubtitle">Подборка под выбранную задачу и бюджет</p></div><div class="count-pill" id="buildCount">10 вариантов</div></div><div id="overBudgetTop"></div><div class="build-grid" id="buildResults"></div><div class="button-row"><button class="btn btn-ghost" onclick="showPage(2)">← Изменить бюджет</button></div></section>
+<section class="page" id="page4">
+<div class="section-head"><h2>Собери свой компьютер</h2><p>Выбирай комплектующие — цена и совместимость обновляются автоматически.</p></div>
+<div class="build-warning-banner" id="buildWarningBanner"></div>
+<div class="builder-layout">
+  <div class="builder-panel">
+    <div class="builder-topline"><span class="builder-hint">Демонстрационный каталог</span><button class="btn btn-ghost" id="backToBuildsBtn" style="padding:9px 14px;font-size:11px;display:none" onclick="backToBuilds()">← Назад к сборкам</button></div>
+    <div class="compat-toggle-row">
+      <div class="compat-toggle-label">Показывать только совместимые комплектующие
+        <small>Подсветка вариантов, подходящих к уже выбранным деталям</small>
+      </div>
+      <label class="switch"><input type="checkbox" id="compatToggle" onchange="toggleCompatMode()"><span class="slider"></span></label>
+    </div>
+    <div class="compat-legend" id="compatLegend"><b>✓</b> — совместимо с текущим выбором, <i>⚠</i> — возможен конфликт</div>
+    <div id="builderFields" class="builder-fields"></div>
+    <div class="compat-box" id="compatBox" aria-live="polite"></div>
+  </div>
+  <aside class="builder-summary">
+    <div class="summary-kicker">ТВОЯ КОНФИГУРАЦИЯ</div><h3>Итог сборки</h3>
+    <div class="summary-price" id="builderTotal">0 ₽</div><p class="summary-caption">Ориентировочная стоимость выбранных компонентов</p>
+    <p class="summary-warning">Цена пересчитана по текущему каталогу. Цена готовой сборки могла быть зафиксирована ранее и отличаться.</p>
+    <div class="power-box">
+      <div class="power-head"><span id="powerText">Потребление системы: —</span><span class="power-status" id="powerStatus"></span></div>
+      <div class="power-track"><div class="power-fill good" id="powerFill" style="width:0%"></div></div>
+      <div class="power-note" id="powerNote">Оценка ориентировочная: TDP процессора + мощность видеокарты + ~180 Вт на остальное.</div>
+    </div>
+    <div id="builderSummary" class="summary-parts"></div>
+    <button class="btn btn-primary summary-copy" onclick="copyBuild()">Скопировать сборку</button>
+    <button class="btn btn-ghost summary-save" onclick="saveCurrentBuild()" style="width:100%;margin-top:8px">Сохранить сборку</button>
+    <div class="saved-block">
+      <div class="saved-title">Мои сохранённые сборки</div>
+      <div id="savedList"></div>
+    </div>
+    <p class="summary-foot">Цены примерные и не являются предложением магазина. Перед покупкой проверь точные модели, размеры и совместимость.</p>
+  </aside>
+</div>
+</section>
+<footer><span>Концепт сервиса подбора ПК</span><span>Цены и комплектующие приведены как демонстрационные примеры.<br>Перед покупкой проверь актуальные характеристики и совместимость.</span></footer>
+</div>
+<script>
+const taskNames={study:'Учёба и офис',work:'Работа',gaming:'Игры'};
+let selectedTask='study';
+let compatMode=false;
+let cameFromBuilds=false;
+let showOverBudget=false;
+
+const builds={
+study:[
+{name:'Офисный минимум',price:35499,desc:'Базовый компьютер для документов, браузера и офисных задач.',parts:[['Процессор','Intel Core i3-12100 OEM'],['Материнская плата','MSI PRO H610M-E DDR4'],['Оперативная память','G.Skill Aegis 8 ГБ DDR4'],['Накопитель','Kingston NV3 500 ГБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-903-XT'],['Блок питания','DEEPCOOL PF400 400 Вт'],['Корпус','DEXP DC-101B']],note:'Простая и недорогая сборка для офиса и учёбы. Встроенная графика Intel UHD 730.'},
+{name:'Учебный старт',price:42644,desc:'Для учёбы, интернета и повседневных задач.',parts:[['Процессор','Intel Core i5-12400 OEM'],['Материнская плата','GIGABYTE H610M S2H V2 DDR4'],['Оперативная память','ADATA XPG GAMMIX D35 8 ГБ DDR4'],['Накопитель','Netac NV2000 256 ГБ M.2 NVMe'],['Охлаждение','DEEPCOOL AG300 DIGITAL'],['Блок питания','DEEPCOOL PF450 450 Вт'],['Корпус','DEEPCOOL WAVE V2']],note:'Более производительный процессор для учебных задач и многозадачности.'},
+{name:'Офис и бухгалтерия',price:51899,desc:'Для работы с документами, таблицами и офисными приложениями.',parts:[['Процессор','Intel Core i5-12400 OEM'],['Материнская плата','GIGABYTE H610M S2H V2 DDR4'],['Оперативная память','Kingston FURY Beast Black 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','Kingston NV3 500 ГБ M.2 NVMe'],['Охлаждение','DEEPCOOL AG300'],['Блок питания','DEEPCOOL PF450 450 Вт'],['Корпус','DEEPCOOL WAVE V2']],note:'16 ГБ памяти для комфортной работы с большим числом вкладок и таблиц.'},
+{name:'Учебный стандарт',price:58499,desc:'Сбалансированная сборка для учёбы и повседневных задач.',parts:[['Процессор','AMD Ryzen 5 5600G OEM'],['Материнская плата','GIGABYTE B550M DS3H'],['Оперативная память','ADATA XPG GAMMIX D35 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','ADATA LEGEND 710 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-214-XT'],['Блок питания','DEEPCOOL PK500D 500 Вт'],['Корпус','ARDOR GAMING Rare Minicase MS3 Mesh BG']],note:'Встроенная графика Radeon Vega позволяет обойтись без дискретной видеокарты.'},
+{name:'Офисный комфорт',price:68999,desc:'Производительный офисный компьютер с 32 ГБ памяти.',parts:[['Процессор','AMD Ryzen 7 5700G OEM'],['Материнская плата','MSI B550M PRO-VDH WIFI'],['Оперативная память','Kingston FURY Beast Black 32 ГБ (2×16 ГБ) DDR4'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PK550D 550 Вт'],['Корпус','DEEPCOOL MATREXX 40 3FS']],note:'Много памяти и быстрый SSD для тяжёлых офисных приложений.'},
+{name:'Учебный универсал',price:78499,desc:'С дискретной видеокартой для учёбы и лёгких задач.',parts:[['Процессор','AMD Ryzen 5 5500 OEM'],['Видеокарта','Sapphire AMD Radeon RX 6500 XT PULSE 4 ГБ'],['Материнская плата','GIGABYTE A520M K V2'],['Оперативная память','G.Skill Aegis 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','Kingston NV3 500 ГБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-903-XT'],['Блок питания','DEEPCOOL PF550 550 Вт'],['Корпус','ARDOR GAMING Rare Minicase MS3 Mesh BG']],note:'Универсальный вариант для учёбы и несложных задач.'},
+{name:'Мультизадачный офис',price:89999,desc:'Для многозадачной работы и лёгкого творчества.',parts:[['Процессор','Intel Core i5-12400F OEM'],['Видеокарта','Palit GeForce RTX 3050 StormX OC 6 ГБ'],['Материнская плата','MSI PRO H610M-E DDR4'],['Оперативная память','ADATA XPG GAMMIX D35 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-214-XT'],['Блок питания','DEEPCOOL PK550D 550 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Дискретная видеокарта ускоряет работу с графикой и видео.'},
+{name:'Продвинутый учебный',price:104999,desc:'Быстрая сборка для учёбы, программирования и творчества.',parts:[['Процессор','AMD Ryzen 5 5600 OEM'],['Видеокарта','Palit GeForce RTX 4060 Dual 8 ГБ'],['Материнская плата','MSI B550-A PRO'],['Оперативная память','ADATA XPG GAMMIX D35 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PK600D 600 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Современная видеокарта для графики и монтажа.'},
+{name:'Студенческий плюс',price:112500,desc:'32 ГБ памяти и RTX 4060 для сложных учебных задач.',parts:[['Процессор','AMD Ryzen 5 5600 OEM'],['Видеокарта','MSI GeForce RTX 4060 VENTUS 2X BLACK OC 8 ГБ'],['Материнская плата','MSI B550-A PRO'],['Оперативная память','ADATA XPG GAMMIX D35 32 ГБ (2×16 ГБ) DDR4'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PF650 650 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Хороший запас памяти для многозадачности и тяжёлых приложений.'},
+{name:'Максимум для учёбы и офиса',price:119499,desc:'Производительная система для самых требовательных учебных и офисных задач.',parts:[['Процессор','Intel Core i5-12400F OEM'],['Видеокарта','MSI GeForce RTX 4060 VENTUS 2X BLACK OC 8 ГБ'],['Материнская плата','MSI PRO B760M-P DDR4'],['Оперативная память','Kingston FURY Beast Black 32 ГБ (2×16 ГБ) DDR4'],['Накопитель','Kingston KC3000 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PK650D 650 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Быстрый SSD KC3000 и 32 ГБ памяти для профессиональных задач.'}
+],
+work:[
+{name:'Рабочий минимум',price:59900,desc:'Базовый рабочий компьютер для документов и офисных приложений.',parts:[['Процессор','Intel Core i5-12400F OEM'],['Видеокарта','Palit GeForce RTX 3050 StormX OC 6 ГБ'],['Материнская плата','GIGABYTE H610M S2H V2 DDR4'],['Оперативная память','Kingston FURY Beast Black 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','ADATA LEGEND 710 512 ГБ M.2 NVMe'],['Охлаждение','DEEPCOOL AG300'],['Блок питания','DEEPCOOL PK500D 500 Вт'],['Корпус','ARDOR GAMING Rare Minicase MS3 Mesh BG']],note:'Надёжная база для офисной работы и повседневных задач.'},
+{name:'Рабочий старт',price:76500,desc:'С дискретной видеокартой и 32 ГБ памяти для многозадачности.',parts:[['Процессор','AMD Ryzen 5 5600 OEM'],['Видеокарта','KFA2 GeForce RTX 3050 X Black 8 ГБ'],['Материнская плата','GIGABYTE B550M DS3H'],['Оперативная память','G.Skill Ripjaws V 32 ГБ (2×16 ГБ) DDR4'],['Накопитель','Samsung 980 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-214-XT'],['Блок питания','MONTECH BETA 550 550 Вт'],['Корпус','DEEPCOOL MATREXX 40 3FS']],note:'Большой объём памяти и быстрый SSD для рабочих приложений.'},
+{name:'Рабочий стандарт',price:93600,desc:'Сбалансированная рабочая сборка с RTX 4060 и быстрым SSD.',parts:[['Процессор','Intel Core i5-12400F OEM'],['Видеокарта','MSI GeForce RTX 4060 VENTUS 2X BLACK OC 8 ГБ'],['Материнская плата','MSI PRO H610M-E DDR4'],['Оперативная память','ADATA XPG GAMMIX D35 32 ГБ (2×16 ГБ) DDR4'],['Накопитель','Kingston KC3000 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PF650 650 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Хороший баланс производительности для работы с графикой и видео.'},
+{name:'Рабочий баланс',price:112800,desc:'Производительная система для сложных рабочих задач.',parts:[['Процессор','AMD Ryzen 7 5700X OEM'],['Видеокарта','Palit GeForce RTX 4060 Dual 8 ГБ'],['Материнская плата','ASUS TUF GAMING B550M-PLUS'],['Оперативная память','Kingston FURY Beast Black 32 ГБ (2×16 ГБ) DDR4'],['Накопитель','Samsung 980 PRO 1 ТБ M.2 NVMe'],['Охлаждение','DEEPCOOL AK400'],['Блок питания','DEEPCOOL PK650D 650 Вт'],['Корпус','COUGAR Duoface RGB']],note:'8 ядер и 32 ГБ памяти для многозадачной работы.'},
+{name:'Рабочий комфорт',price:134900,desc:'Современная платформа с 32 ГБ памяти и ёмким SSD.',parts:[['Процессор','Intel Core i5-14400 OEM'],['Видеокарта','GIGABYTE GeForce RTX 4060 WINDFORCE OC 8 ГБ'],['Материнская плата','MSI PRO B760M-A WIFI DDR4'],['Оперативная память','G.Skill Ripjaws V 32 ГБ (2×16 ГБ) DDR4'],['Накопитель','ADATA LEGEND 960 MAX 2 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING FROZN A410 BLACK'],['Блок питания','MONTECH GAMMA II 650 650 Вт'],['Корпус','MONTECH AIR 1000 LITE']],note:'2 ТБ быстрого SSD и Wi-Fi для комфортной работы.'},
+{name:'Продвинутый рабочий',price:149600,desc:'Быстрая платформа AM5 и 32 ГБ DDR5 для сложных проектов.',parts:[['Процессор','AMD Ryzen 5 7500F OEM'],['Видеокарта','MSI GeForce RTX 5060 VENTUS 2X OC 8 ГБ'],['Материнская плата','MSI PRO B650-S WIFI'],['Оперативная память','ADATA XPG Lancer Blade 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Kingston KC3000 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PF650 650 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Современная платформа с запасом для монтажа, графики и многозадачности.'},
+{name:'Профессиональный старт',price:176400,desc:'Мощный процессор и DDR5 для профессиональной работы.',parts:[['Процессор','Intel Core i7-14700 OEM'],['Видеокарта','Palit GeForce RTX 5060 Dual 8 ГБ'],['Материнская плата','ASUS PRIME B760-PLUS'],['Оперативная память','Kingston FURY Beast Black 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Samsung 990 PRO 2 ТБ M.2 NVMe'],['Охлаждение','DEEPCOOL AG620'],['Блок питания','DEEPCOOL PN750M 750 Вт'],['Корпус','MONTECH AIR 903 MAX']],note:'20 ядер i7-14700 и 2 ТБ 990 PRO для тяжёлых рабочих сценариев.'},
+{name:'Рабочая станция',price:199800,desc:'Высокая производительность для рендеринга и больших проектов.',parts:[['Процессор','AMD Ryzen 7 7700 OEM'],['Видеокарта','Palit GeForce RTX 5060 Ti Infinity 3 16 ГБ'],['Материнская плата','GIGABYTE B650 EAGLE AX'],['Оперативная память','G.Skill Flare X5 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Samsung 990 PRO 2 ТБ M.2 NVMe'],['Охлаждение','DEEPCOOL LS520 SE'],['Блок питания','MONTECH TITAN GOLD 850 850 Вт'],['Корпус','DEEPCOOL CH560']],note:'СЖО и 16 ГБ видеопамяти для ресурсоёмких задач.'},
+{name:'Рабочая станция Pro',price:226500,desc:'Профессиональная система с 64 ГБ DDR5 и RTX 5060 Ti.',parts:[['Процессор','Intel Core i7-14700K OEM'],['Видеокарта','MSI GeForce RTX 5060 Ti VENTUS 2X OC PLUS 16 ГБ'],['Материнская плата','MSI MAG B760 TOMAHAWK WIFI'],['Оперативная память','Kingston FURY Beast Black 64 ГБ (2×32 ГБ) DDR5'],['Накопитель','Samsung 990 PRO 2 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING FX360 PRO'],['Блок питания','Cougar GEX 850 850 Вт'],['Корпус','LIAN LI LANCOOL 216']],note:'64 ГБ памяти и мощное охлаждение для профессиональных проектов.'},
+{name:'Рабочий максимум',price:249500,desc:'Топовая рабочая конфигурация для самых тяжёлых задач.',parts:[['Процессор','AMD Ryzen 9 7900 OEM'],['Видеокарта','GIGABYTE GeForce RTX 5070 WINDFORCE OC 12 ГБ'],['Материнская плата','MSI MAG B650 TOMAHAWK WIFI'],['Оперативная память','ADATA XPG Lancer Blade 64 ГБ (2×32 ГБ) DDR5'],['Накопитель','Samsung 990 PRO 2 ТБ M.2 NVMe'],['Охлаждение','DEEPCOOL LE360 V2'],['Блок питания','DEEPCOOL PN850M 850 Вт'],['Корпус','MONTECH AIR 903 MAX']],note:'12 ядер Ryzen 9 и 64 ГБ DDR5 для максимальной производительности.'}
+],
+gaming:[
+{name:'Игровой минимум',price:74900,desc:'Базовый игровой компьютер для популярных игр в Full HD.',parts:[['Процессор','AMD Ryzen 5 5500 OEM'],['Видеокарта','ASRock AMD Radeon RX 6600 Challenger D 8 ГБ'],['Материнская плата','GIGABYTE A520M K V2'],['Оперативная память','G.Skill Aegis 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','Kingston NV3 500 ГБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-903-XT'],['Блок питания','DEEPCOOL PF550 550 Вт'],['Корпус','ARDOR GAMING Rare Minicase MS3 Mesh BG']],note:'Достаточно для популярных игр в 1080p на средних настройках.'},
+{name:'Игровой базовый',price:89500,desc:'Более быстрый процессор и видеокарта для комфортного Full HD.',parts:[['Процессор','AMD Ryzen 5 5600 OEM'],['Видеокарта','Sapphire AMD Radeon RX 7600 PULSE 8 ГБ'],['Материнская плата','GIGABYTE B550M DS3H'],['Оперативная память','ADATA XPG GAMMIX D35 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-214-XT'],['Блок питания','DEEPCOOL PK550D 550 Вт'],['Корпус','DEEPCOOL MATREXX 40 3FS']],note:'Хороший баланс для Full HD и повседневных задач.'},
+{name:'Игровой старт Full HD',price:103200,desc:'Для популярных игр в 1080p на средних-высоких настройках.',parts:[['Процессор','AMD Ryzen 5 5600 OEM'],['Видеокарта','MSI GeForce RTX 4060 VENTUS 2X BLACK OC 8 ГБ'],['Материнская плата','MSI B550-A PRO'],['Оперативная память','ADATA XPG GAMMIX D35 16 ГБ (2×8 ГБ) DDR4'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PF650 650 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Хороший базовый вариант для Full HD; настройки графики зависят от игры.'},
+{name:'Игровой баланс Full HD',price:124800,desc:'С RTX 4060 Ti и 32 ГБ памяти для комфортного Full HD.',parts:[['Процессор','Intel Core i5-12400F OEM'],['Видеокарта','Palit GeForce RTX 4060 Ti Dual 8 ГБ'],['Материнская плата','MSI PRO B760M-P DDR4'],['Оперативная память','Kingston FURY Beast Black 32 ГБ (2×16 ГБ) DDR4'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','DEEPCOOL AG400'],['Блок питания','DEEPCOOL PK650D 650 Вт'],['Корпус','COUGAR Duoface RGB']],note:'Больше видеопамяти и памяти для требовательных игр.'},
+{name:'Игровой комфорт AM5',price:148500,desc:'Современная платформа AM5 с DDR5 для игр в Full HD.',parts:[['Процессор','AMD Ryzen 5 7500F OEM'],['Видеокарта','Palit GeForce RTX 4060 Dual 8 ГБ'],['Материнская плата','MSI PRO B650-S WIFI'],['Оперативная память','ADATA XPG Lancer Blade 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PK650D 650 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Современная платформа с перспективой апгрейда.'},
+{name:'Игровой стандарт Full HD',price:183900,desc:'Современная видеокарта RTX 5060 и 32 ГБ DDR5 для комфортного 1080p.',parts:[['Процессор','AMD Ryzen 5 7500F OEM'],['Видеокарта','MSI GeForce RTX 5060 VENTUS 2X OC 8 ГБ'],['Материнская плата','MSI PRO B650-S WIFI'],['Оперативная память','ADATA XPG Lancer Blade 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Kingston NV3 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING SE-224-XTS'],['Блок питания','DEEPCOOL PF650 650 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'Современная платформа AM5 с перспективой апгрейда.'},
+{name:'Игровой продвинутый',price:204500,desc:'Мощный процессор и RTX 5060 для высоких настроек.',parts:[['Процессор','AMD Ryzen 7 7700 OEM'],['Видеокарта','Palit GeForce RTX 5060 Infinity 3 OC 8 ГБ'],['Материнская плата','GIGABYTE B650 EAGLE AX'],['Оперативная память','G.Skill Flare X5 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Kingston KC3000 1 ТБ M.2 NVMe'],['Охлаждение','DEEPCOOL AG620'],['Блок питания','DEEPCOOL PN750M 750 Вт'],['Корпус','DEEPCOOL CH560']],note:'8 ядер и быстрый SSD для игр и параллельных задач.'},
+{name:'Игровой киберспорт 3D',price:226800,desc:'С Ryzen 7 7800X3D для максимального FPS в играх.',parts:[['Процессор','AMD Ryzen 7 7800X3D OEM'],['Видеокарта','GIGABYTE GeForce RTX 5060 WINDFORCE OC 8 ГБ'],['Материнская плата','MSI MAG B650 TOMAHAWK WIFI'],['Оперативная память','ADATA XPG Lancer Blade 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Samsung 990 PRO 1 ТБ M.2 NVMe'],['Охлаждение','ID-COOLING FROZN A620 PRO SE'],['Блок питания','DEEPCOOL PN750M 750 Вт'],['Корпус','LIAN LI LANCOOL 216']],note:'3D V-Cache и быстрый SSD для киберспортивных дисциплин.'},
+{name:'Игровой оптимум 2K',price:241500,desc:'Для высоких настроек в 1440p и требовательных игр.',parts:[['Процессор','AMD Ryzen 5 7500F OEM'],['Видеокарта','MSI GeForce RTX 5060 Ti VENTUS 2X OC PLUS 16 ГБ'],['Материнская плата','MSI PRO B650-S WIFI'],['Оперативная память','ADATA XPG Lancer Blade 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Kingston KC3000 1 ТБ M.2 NVMe'],['Охлаждение','DEEPCOOL LE520'],['Блок питания','Cougar GEC 850 850 Вт'],['Корпус','DEEPCOOL CC560 V2']],note:'16 ГБ видеопамяти для 1440p; FPS зависит от игры и настроек.'},
+{name:'Игровой максимум 2K',price:249900,desc:'С RTX 5070 для высоких настроек в 1440p.',parts:[['Процессор','AMD Ryzen 5 7500F OEM'],['Видеокарта','GIGABYTE GeForce RTX 5070 WINDFORCE OC 12 ГБ'],['Материнская плата','MSI MAG B650 TOMAHAWK WIFI'],['Оперативная память','ADATA XPG Lancer Blade 32 ГБ (2×16 ГБ) DDR5'],['Накопитель','Kingston KC3000 1 ТБ M.2 NVMe'],['Охлаждение','DEEPCOOL LE360 V2'],['Блок питания','DEEPCOOL PN850M 850 Вт'],['Корпус','MONTECH AIR 903 MAX']],note:'Мощная видеокарта и СЖО для требовательных игр в 1440p.'}
+]};
+
+const componentCatalog = {
+ cpu:[
+  {name:'Intel Core i3-12100 OEM (LGA1700, UHD 730)',price:13399,socket:'LGA1700',memory:'DDR4',tdp:60,igpu:true},
+  {name:'Intel Core i3-12100F OEM (LGA1700, без графики)',price:8999,socket:'LGA1700',memory:'DDR4',tdp:58,igpu:false},
+  {name:'AMD Ryzen 5 5500 OEM (AM4, без графики)',price:8800,socket:'AM4',memory:'DDR4',tdp:65,igpu:false},
+  {name:'AMD Ryzen 5 5500GT OEM (AM4, Radeon Vega 7)',price:11999,socket:'AM4',memory:'DDR4',tdp:65,igpu:true},
+  {name:'AMD Ryzen 5 5600 OEM (AM4, без графики)',price:10900,socket:'AM4',memory:'DDR4',tdp:65,igpu:false},
+  {name:'AMD Ryzen 5 5600G OEM (AM4, Radeon Vega 7)',price:13499,socket:'AM4',memory:'DDR4',tdp:65,igpu:true},
+  {name:'Intel Core i5-12400F OEM (LGA1700, без графики)',price:12000,socket:'LGA1700',memory:'DDR4',tdp:65,igpu:false},
+  {name:'Intel Core i5-12400 OEM (LGA1700, UHD 730)',price:15199,socket:'LGA1700',memory:'DDR4',tdp:65,igpu:true},
+  {name:'AMD Ryzen 5 7500F OEM (AM5, без графики)',price:12800,socket:'AM5',memory:'DDR5',tdp:65,igpu:false},
+  {name:'AMD Ryzen 5 8500G OEM (AM5, Radeon 740M)',price:13999,socket:'AM5',memory:'DDR5',tdp:65,igpu:true},
+  {name:'Intel Core i5-13400F OEM (LGA1700, без графики)',price:13999,socket:'LGA1700',memory:'DDR4',tdp:148,igpu:false},
+  {name:'AMD Ryzen 7 5700X OEM (AM4, без графики)',price:15499,socket:'AM4',memory:'DDR4',tdp:65,igpu:false},
+  {name:'AMD Ryzen 5 8600G OEM (AM5, Radeon 760M)',price:17199,socket:'AM5',memory:'DDR5',tdp:65,igpu:true},
+  {name:'Intel Core i5-14400F OEM (LGA1700, без графики)',price:17999,socket:'LGA1700',memory:'DDR4',tdp:148,igpu:false},
+  {name:'Intel Core i5-14400 OEM (LGA1700, UHD 730)',price:19999,socket:'LGA1700',memory:'DDR4',tdp:148,igpu:true},
+  {name:'AMD Ryzen 7 5700G OEM (AM4, Radeon Vega 8)',price:20299,socket:'AM4',memory:'DDR4',tdp:65,igpu:true},
+  {name:'AMD Ryzen 7 7700 OEM (AM5, Radeon Graphics)',price:23999,socket:'AM5',memory:'DDR5',tdp:65,igpu:true},
+  {name:'AMD Ryzen 7 8700G OEM (AM5, Radeon 780M)',price:27999,socket:'AM5',memory:'DDR5',tdp:65,igpu:true},
+  {name:'AMD Ryzen 7 7800X3D OEM (AM5, 3D V-Cache)',price:28000,socket:'AM5',memory:'DDR5',tdp:120,igpu:true},
+  {name:'Intel Core i7-14700 OEM (LGA1700, UHD 770)',price:34999,socket:'LGA1700',memory:'DDR4/DDR5',tdp:219,igpu:true},
+  {name:'Intel Core i7-14700K OEM (LGA1700, UHD 770)',price:38999,socket:'LGA1700',memory:'DDR4/DDR5',tdp:253,igpu:true},
+  {name:'AMD Ryzen 9 7900 OEM (AM5, Radeon Graphics)',price:36999,socket:'AM5',memory:'DDR5',tdp:65,igpu:true}
+ ],
+ board:[
+  {name:'GIGABYTE A520M K V2 (AM4, DDR4, mATX)',price:5600,socket:'AM4',memory:'DDR4',form:'mATX'},
+  {name:'MSI PRO H610M-E DDR4 (LGA1700, DDR4, mATX)',price:6300,socket:'LGA1700',memory:'DDR4',form:'mATX'},
+  {name:'GIGABYTE H610M S2H V2 DDR4 (LGA1700, DDR4, mATX)',price:7499,socket:'LGA1700',memory:'DDR4',form:'mATX'},
+  {name:'GIGABYTE B550M DS3H (AM4, DDR4, mATX)',price:8999,socket:'AM4',memory:'DDR4',form:'mATX'},
+  {name:'MSI B550M PRO-VDH WIFI (AM4, DDR4, mATX)',price:10499,socket:'AM4',memory:'DDR4',form:'mATX'},
+  {name:'MSI B550-A PRO (AM4, DDR4, ATX)',price:11000,socket:'AM4',memory:'DDR4',form:'ATX'},
+  {name:'ASUS TUF GAMING B550M-PLUS (AM4, DDR4, mATX)',price:12499,socket:'AM4',memory:'DDR4',form:'mATX'},
+  {name:'MSI PRO B760M-P DDR4 (LGA1700, DDR4, mATX)',price:10999,socket:'LGA1700',memory:'DDR4',form:'mATX'},
+  {name:'MSI PRO B760M-A WIFI DDR4 (LGA1700, DDR4, mATX)',price:13499,socket:'LGA1700',memory:'DDR4',form:'mATX'},
+  {name:'ASUS PRIME B760-PLUS (LGA1700, DDR5, ATX)',price:14999,socket:'LGA1700',memory:'DDR5',form:'ATX'},
+  {name:'MSI PRO B650-S WIFI (AM5, DDR5, ATX)',price:14000,socket:'AM5',memory:'DDR5',form:'ATX'},
+  {name:'GIGABYTE B650 EAGLE AX (AM5, DDR5, ATX)',price:16999,socket:'AM5',memory:'DDR5',form:'ATX'},
+  {name:'MSI MAG B760 TOMAHAWK WIFI (LGA1700, DDR5, ATX)',price:19999,socket:'LGA1700',memory:'DDR5',form:'ATX'},
+  {name:'MSI MAG B650 TOMAHAWK WIFI (AM5, DDR5, ATX)',price:21999,socket:'AM5',memory:'DDR5',form:'ATX'}
+ ],
+ gpu:[
+  {name:'Без отдельной видеокарты',price:0,power:0,length:0},
+  {name:'Sapphire AMD Radeon RX 6500 XT PULSE 4 ГБ',price:18999,power:107,length:194},
+  {name:'Palit GeForce RTX 3050 StormX OC 6 ГБ',price:24999,power:70,length:170},
+  {name:'GIGABYTE GeForce RTX 3050 WINDFORCE V2 OC 6 ГБ',price:33000,power:70,length:200},
+  {name:'KFA2 GeForce RTX 3050 X Black 8 ГБ',price:27999,power:115,length:240},
+  {name:'ASRock AMD Radeon RX 6600 Challenger D 8 ГБ',price:27999,power:132,length:220},
+  {name:'Sapphire AMD Radeon RX 7600 PULSE 8 ГБ',price:31999,power:165,length:205},
+  {name:'Palit GeForce RTX 4060 Dual 8 ГБ',price:38999,power:115,length:245},
+  {name:'MSI GeForce RTX 4060 VENTUS 2X BLACK OC 8 ГБ',price:40000,power:115,length:245},
+  {name:'GIGABYTE GeForce RTX 4060 WINDFORCE OC 8 ГБ',price:41999,power:115,length:245},
+  {name:'Palit GeForce RTX 4060 Ti Dual 8 ГБ',price:47999,power:160,length:250},
+  {name:'Palit GeForce RTX 5060 Dual 8 ГБ',price:66999,power:145,length:250},
+  {name:'MSI GeForce RTX 5060 VENTUS 2X OC 8 ГБ',price:69000,power:145,length:250},
+  {name:'GIGABYTE GeForce RTX 5060 WINDFORCE OC 8 ГБ',price:71999,power:145,length:250},
+  {name:'Palit GeForce RTX 5060 Infinity 3 OC 8 ГБ',price:73999,power:145,length:250},
+  {name:'Palit GeForce RTX 5060 Ti Infinity 3 16 ГБ',price:115999,power:180,length:270},
+  {name:'MSI GeForce RTX 5060 Ti VENTUS 2X OC PLUS 16 ГБ',price:120000,power:180,length:270},
+  {name:'GIGABYTE GeForce RTX 5070 WINDFORCE OC 12 ГБ',price:148999,power:250,length:280},
+  {name:'MSI GeForce RTX 5070 VENTUS 2X OC 12 ГБ',price:150000,power:250,length:280}
+ ],
+ ram:[
+  {name:'G.Skill Aegis 8 ГБ DDR4 3200',price:6499,type:'DDR4'},
+  {name:'ADATA XPG GAMMIX D35 8 ГБ DDR4 3200',price:7699,type:'DDR4'},
+  {name:'G.Skill Aegis 16 ГБ (2×8) DDR4 3200',price:13499,type:'DDR4'},
+  {name:'Kingston FURY Beast Black 16 ГБ (2×8) DDR4 3200',price:14999,type:'DDR4'},
+  {name:'ADATA XPG GAMMIX D35 16 ГБ (2×8) DDR4 3200',price:15200,type:'DDR4'},
+  {name:'G.Skill Ripjaws V 32 ГБ (2×16) DDR4 3200',price:28999,type:'DDR4'},
+  {name:'Kingston FURY Beast Black 32 ГБ (2×16) DDR4 3200',price:29999,type:'DDR4'},
+  {name:'ADATA XPG GAMMIX D35 32 ГБ (2×16) DDR4 3200',price:30800,type:'DDR4'},
+  {name:'Kingston FURY Beast Black 16 ГБ (2×8) DDR5 5600',price:34000,type:'DDR5'},
+  {name:'G.Skill Flare X5 32 ГБ (2×16) DDR5 6000',price:59999,type:'DDR5'},
+  {name:'Kingston FURY Beast Black 32 ГБ (2×16) DDR5 6000',price:61500,type:'DDR5'},
+  {name:'ADATA XPG Lancer Blade 32 ГБ (2×16) DDR5 6000',price:62000,type:'DDR5'},
+  {name:'Kingston FURY Beast Black 64 ГБ (2×32) DDR5 6000',price:134999,type:'DDR5'},
+  {name:'ADATA XPG Lancer Blade 64 ГБ (2×32) DDR5 6000',price:138000,type:'DDR5'}
+ ],
+ storage:[
+  {name:'Netac NV2000 256 ГБ',price:5299},
+  {name:'ADATA LEGEND 710 512 ГБ',price:8499},
+  {name:'Kingston NV3 500 ГБ',price:10500},
+  {name:'ADATA LEGEND 710 1 ТБ',price:13499},
+  {name:'Samsung 980 1 ТБ',price:14999},
+  {name:'Kingston NV3 1 ТБ',price:15000},
+  {name:'Samsung 980 PRO 1 ТБ',price:21999},
+  {name:'Kingston KC3000 1 ТБ',price:24200},
+  {name:'Samsung 990 PRO 1 ТБ',price:24999},
+  {name:'ADATA LEGEND 960 MAX 2 ТБ',price:31999},
+  {name:'Kingston KC3000 2 ТБ',price:35999},
+  {name:'Samsung 990 PRO 2 ТБ',price:37499}
+ ],
+ cooling:[
+  {name:'ID-COOLING SE-903-XT (до 130 Вт)',price:1000,type:'cooler',tdp:130},
+  {name:'DEEPCOOL AG300 (до 150 Вт)',price:1299,type:'cooler',tdp:150},
+  {name:'DEEPCOOL AG300 DIGITAL (до 150 Вт)',price:1650,type:'cooler',tdp:150},
+  {name:'ID-COOLING SE-214-XT (до 180 Вт)',price:1699,type:'cooler',tdp:180},
+  {name:'ID-COOLING SE-224-XTS (до 220 Вт)',price:1900,type:'cooler',tdp:220},
+  {name:'DEEPCOOL AK400 (до 220 Вт)',price:2399,type:'cooler',tdp:220},
+  {name:'ID-COOLING FROZN A410 BLACK (до 220 Вт)',price:2699,type:'cooler',tdp:220},
+  {name:'DEEPCOOL AG620 (до 260 Вт)',price:4499,type:'cooler',tdp:260},
+  {name:'ID-COOLING FROZN A620 PRO SE (до 260 Вт)',price:4299,type:'cooler',tdp:260},
+  {name:'DEEPCOOL LE520 (СЖО 240, до 220 Вт)',price:3999,type:'aio',tdp:220},
+  {name:'DEEPCOOL LS520 SE (СЖО 240, до 280 Вт)',price:5499,type:'aio',tdp:280},
+  {name:'DEEPCOOL LE360 V2 (СЖО 360, до 300 Вт)',price:6000,type:'aio',tdp:300},
+  {name:'ID-COOLING FX360 PRO (СЖО 360, до 350 Вт)',price:6499,type:'aio',tdp:350}
+ ],
+ psu:[
+  {name:'DEEPCOOL PF400 400 Вт',price:3199,watt:400},
+  {name:'DEEPCOOL PF450 450 Вт',price:3399,watt:450},
+  {name:'DEEPCOOL PK500D 500 Вт',price:3999,watt:500},
+  {name:'DEEPCOOL PF550 550 Вт',price:3700,watt:550},
+  {name:'MONTECH BETA 550 550 Вт',price:4199,watt:550},
+  {name:'DEEPCOOL PK550D 550 Вт',price:4499,watt:550},
+  {name:'DEEPCOOL PK600D 600 Вт',price:4799,watt:600},
+  {name:'DEEPCOOL PF650 650 Вт',price:4200,watt:650},
+  {name:'DEEPCOOL PK650D 650 Вт',price:5199,watt:650},
+  {name:'MONTECH GAMMA II 650 650 Вт',price:6499,watt:650},
+  {name:'DEEPCOOL PK750D 750 Вт',price:5999,watt:750},
+  {name:'DEEPCOOL PN750M 750 Вт',price:8999,watt:750},
+  {name:'Cougar GEC 850 850 Вт',price:7300,watt:850},
+  {name:'DEEPCOOL PN850M 850 Вт',price:10499,watt:850},
+  {name:'MONTECH TITAN GOLD 850 850 Вт',price:11999,watt:850}
+ ],
+ case:[
+  {name:'DEXP DC-101B (mATX)',price:1999,form:'mATX',maxGpu:300},
+  {name:'DEEPCOOL WAVE V2 (mATX)',price:2250,form:'mATX',maxGpu:300},
+  {name:'ARDOR GAMING Rare Minicase MS3 Mesh BG (mATX)',price:3100,form:'mATX',maxGpu:300},
+  {name:'DEEPCOOL MATREXX 40 3FS (mATX)',price:3999,form:'mATX',maxGpu:320},
+  {name:'MONTECH AIR 1000 LITE (ATX)',price:4799,form:'ATX',maxGpu:340},
+  {name:'DEEPCOOL CC560 V2 (ATX)',price:5000,form:'ATX',maxGpu:360},
+  {name:'COUGAR Duoface RGB (ATX)',price:5499,form:'ATX',maxGpu:360},
+  {name:'DEEPCOOL CH560 (ATX)',price:6999,form:'ATX',maxGpu:380},
+  {name:'MONTECH AIR 903 MAX (ATX)',price:7499,form:'ATX',maxGpu:400},
+  {name:'LIAN LI LANCOOL 216 (ATX)',price:8999,form:'ATX',maxGpu:400}
+ ]
+};
+const componentLabels={cpu:'Процессор',board:'Материнская плата',gpu:'Видеокарта',ram:'Оперативная память',storage:'Накопитель',psu:'Блок питания',cooling:'Охлаждение',case:'Корпус'};
+const componentHints={
+ cpu:'Процессор — «мозг» ПК. Для офиса и учёбы хватит 4–6 ядер, для игр и монтажа лучше 6–8 ядер и выше. Смотри на сокет: AM4, AM5 или LGA1700 — он должен совпадать с материнской платой.',
+ board:'Материнская плата — база, к которой подключается всё остальное. Сокет должен совпадать с процессором, а тип памяти (DDR4 или DDR5) — с оперативной памятью. Форм-фактор (mATX или ATX) должен помещаться в корпус.',
+ gpu:'Видеокарта отвечает за графику и игры. Для офиса можно без отдельной (если у процессора есть встроенная графика). Для Full HD хватит RTX 4060 / RX 6600, для 2K — RTX 5060 Ti / RTX 5070. Проверяй длину карты и мощность блока питания.',
+ ram:'Оперативная память (ОЗУ): для офиса достаточно 16 ГБ, для игр и монтажа лучше брать 32 ГБ. Тип памяти (DDR4 или DDR5) должен совпадать с материнской платой.',
+ storage:'Накопитель (SSD) хранит систему и файлы. Для системы и программ хватит 500 ГБ, для игр и монтажа лучше 1–2 ТБ. NVMe быстрее SATA.',
+ psu:'Блок питания даёт энергию всем деталям. Мощность подбирается с запасом: для офисной сборки хватит 400–500 Вт, для игровой с RTX 5060 Ti — 650–750 Вт, для RTX 5070 — 850 Вт.',
+ cooling:'Охлаждение отводит тепло от процессора. Башня до 150 Вт — для офисных CPU, до 220–260 Вт — для игровых и рабочих. СЖО (жидкостное) нужно для горячих процессоров вроде i7-14700K или Ryzen 9.',
+ case:'Корпус должен вмещать материнскую плату (mATX или ATX) и видеокарту по длине. Проверяй лимит длины GPU и поддержку радиаторов СЖО, если она есть.'
+};
+
+let builderDefaults={cpu:1,board:1,gpu:1,ram:0,storage:1,psu:1,cooling:1,case:1};
+let builderChoice={...builderDefaults};
+
+function findIndexByKey(key,name){
+ const list=componentCatalog[key]||[];
+ let idx=list.findIndex(item=>item.name===name);
+ if(idx>=0)return idx;
+ const norm=s=>String(s).toLowerCase().replace(/[()]/g,' ').replace(/\s+/g,' ').trim();
+ const target=norm(name);
+ let best=-1,bestScore=0;
+ list.forEach((item,i)=>{
+  const cand=norm(item.name);
+  let score=0;
+  if(cand===target)score=100;
+  else{
+   const a=new Set(target.split(' ')),b=new Set(cand.split(' '));
+   let inter=0;a.forEach(t=>{if(b.has(t))inter++});
+   score=inter/Math.max(a.size,b.size);
+  }
+  if(score>bestScore){bestScore=score;best=i}
+ });
+ return bestScore>=0.45?best:-1;
+}
+function applyBuildToBuilder(build){
+ const map={};
+ build.parts.forEach(([label,value])=>{
+  let key=null;
+  if(label==='Процессор')key='cpu';
+  else if(label==='Материнская плата')key='board';
+  else if(label==='Видеокарта')key='gpu';
+  else if(label==='Оперативная память'||label==='ОЗУ')key='ram';
+  else if(label==='Накопитель'||label==='Накопитель SSD')key='storage';
+  else if(label==='Блок питания')key='psu';
+  else if(label==='Охлаждение')key='cooling';
+  else if(label==='Корпус')key='case';
+  if(!key)return;
+  if(key==='gpu'&&/встроенн|без отдельной/i.test(value)){map.gpu=0;return}
+  const idx=findIndexByKey(key,value);
+  if(idx>=0)map[key]=idx;
+ });
+ if(map.gpu===undefined)map.gpu=0;
+ builderChoice={...builderDefaults,...map};
+ renderBuilder();
+ showPage(4);
+ cameFromBuilds=true;
+ const btn=document.getElementById('backToBuildsBtn');
+ if(btn)btn.style.display='inline-block';
+ showBuildWarning(build.name);
+}
+function showBuildWarning(name){
+ const banner=document.getElementById('buildWarningBanner');
+ if(!banner)return;
+ banner.textContent='Вы открыли готовую сборку «'+name+'». Цена в конструкторе пересчитана по текущему каталогу и может отличаться от цены на карточке сборки.';
+ banner.classList.add('visible');
+}
+function hideBuildWarning(){
+ const banner=document.getElementById('buildWarningBanner');
+ if(banner){banner.classList.remove('visible');banner.textContent='';}
+}
+function backToBuilds(){
+ hideBuildWarning();
+ cameFromBuilds=false;
+ const btn=document.getElementById('backToBuildsBtn');
+ if(btn)btn.style.display='none';
+ showBuilds();
+}
+function openBuilderFromMenu(){
+ cameFromBuilds=false;
+ hideBuildWarning();
+ const btn=document.getElementById('backToBuildsBtn');
+ if(btn)btn.style.display='none';
+ showPage(4);
+}
+
+function toggleCompatMode(){
+ const t=document.getElementById('compatToggle');
+ compatMode=t?t.checked:false;
+ document.getElementById('compatLegend').classList.toggle('visible',compatMode);
+ document.querySelectorAll('.part-field').forEach(el=>el.classList.toggle('compat-on',compatMode));
+ renderBuilder();
+}
+function isCompatibleWithChoice(key,item){
+ const c=Object.fromEntries(Object.keys(componentCatalog).map(k=>[k,componentCatalog[k][builderChoice[k]]]));
+ if(key==='cpu')return item.socket===c.board.socket;
+ if(key==='board')return item.socket===c.cpu.socket && item.memory===c.ram.type;
+ if(key==='ram')return item.type===c.board.memory;
+ if(key==='gpu'){
+  if(item.length&&item.length>c.case.maxGpu)return false;
+  const recommended=Math.ceil((c.cpu.tdp+item.power+180)*1.25/50)*50;
+  return item.power===0? c.cpu.igpu : c.psu.watt>=recommended;
+ }
+ if(key==='psu'){
+  const recommended=Math.ceil((c.cpu.tdp+c.gpu.power+180)*1.25/50)*50;
+  return item.watt>=recommended;
+ }
+ if(key==='cooling')return item.tdp>=c.cpu.tdp;
+ if(key==='case'){
+  if(c.board.form==='ATX'&&item.form!=='ATX')return false;
+  if(c.gpu.length&&c.gpu.length>item.maxGpu)return false;
+  return true;
+ }
+ return true;
+}
+
+function chooseTask(task){selectedTask=task;showOverBudget=false;document.getElementById('chosenTask').textContent='● '+taskNames[task];document.getElementById('buildResults').innerHTML='';setBudget(60000);showPage(2)}
+function updateBudget(value){
+ const range=document.getElementById('budgetRange');
+ if(range&&value!==undefined)range.value=value;
+ const v=Number(value!==undefined?value:range.value);
+ if(document.getElementById('budgetValue'))document.getElementById('budgetValue').textContent=v.toLocaleString('ru-RU')+' ₽';
+ document.querySelectorAll('.preset').forEach(btn=>btn.classList.toggle('active',btn.textContent.replace(/\D/g,'')===String(v)));
+}
+function onBudgetRange(){
+ const range=document.getElementById('budgetRange');
+ updateBudget(Number(range.value));
+}
+function setBudget(value){updateBudget(value)}
+function showPage(pageNumber){document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page.id==='page'+pageNumber));for(let i=1;i<=3;i++){const step=document.getElementById('progress'+i);step.classList.toggle('active',i===pageNumber);step.classList.toggle('done',i<pageNumber&&pageNumber<=3)}window.scrollTo({top:0,behavior:'smooth'})}
+
+function buildCardHtml(build,index,isOver,budget){
+ const parts=build.parts.map(part=>`<li><span>${escapeHtml(part[0])}</span><span>${escapeHtml(part[1])}</span></li>`).join('');
+ const priceClass='build-price'+(isOver?' over':'');
+ const overNote=isOver?`<span class="over-note">+${(build.price-budget).toLocaleString('ru-RU')} ₽ к бюджету</span>`:'';
+ const cardClass='build-card'+(isOver?' over-budget':(index===0?' featured':''));
+ return `<article class="${cardClass}"><h3 class="build-name">${escapeHtml(build.name)}</h3><p class="build-description">${escapeHtml(build.desc)}</p><div class="${priceClass}">${build.price.toLocaleString('ru-RU')} ₽ <small>примерная стоимость</small>${overNote}</div><ul class="parts">${parts}</ul><div class="build-note">${escapeHtml(build.note)}</div><div class="build-actions"><button class="build-edit" onclick="editPreset(${build.__idx})">Изменить в конструкторе</button><button class="build-save" onclick="copyPreset(${build.__idx})">Сохранить сборку</button></div></article>`;
+}
+function showBuilds(){
+ const budget=Number(document.getElementById('budgetRange').value);
+ const all=builds[selectedTask].map((b,i)=>({...b,__idx:i,__inBudget:b.price<=budget}));
+ const inBudget=all.filter(b=>b.__inBudget).sort((a,b)=>b.price-a.price);
+ const overLimit=Math.round(budget*1.10);
+ const over=all.filter(b=>!b.__inBudget&&b.price<=overLimit).sort((a,b)=>a.price-b.price);
+ const results=document.getElementById('buildResults');results.innerHTML='';
+ const overTop=document.getElementById('overBudgetTop');if(overTop)overTop.innerHTML='';
+ document.getElementById('resultsSubtitle').textContent=taskNames[selectedTask]+' · бюджет до '+budget.toLocaleString('ru-RU')+' ₽';
+ document.getElementById('buildCount').textContent=inBudget.length+' из '+all.length+' вариантов';
+ if(over.length&&overTop){
+  overTop.innerHTML=`<div class="over-budget-top"><div class="over-budget-text">Есть <b>${over.length}</b> ${over.length===1?'вариант':'варианта'} чуть дороже бюджета — до +10%. Доплатив немного, можно получить комплектующие классом выше.</div><button class="over-budget-btn" onclick="toggleOverBudget()">${showOverBudget?'Скрыть варианты дороже':'Показать варианты до +10%'}</button></div>`;
+ }
+ if(!inBudget.length&&!over.length){results.innerHTML='<div class="empty"><strong>В этот бюджет пока не попали сборки</strong>Попробуй увеличить сумму или выбрать другой сценарий.</div>'}
+ else{
+  if(showOverBudget){
+   over.forEach((build,i)=>{results.insertAdjacentHTML('beforeend',buildCardHtml(build,i,true,budget));});
+  }
+  inBudget.forEach((build,i)=>{results.insertAdjacentHTML('beforeend',buildCardHtml(build,i,false,budget));});
+ }
+ showPage(3);
+}
+function toggleOverBudget(){showOverBudget=!showOverBudget;showBuilds()}
+function editPreset(index){
+ const build=builds[selectedTask][index];
+ if(!build)return;
+ applyBuildToBuilder(build);
+}
+function copyPreset(index){
+ const build=builds[selectedTask][index];if(!build)return;
+ const lines=build.parts.map(p=>`${p[0]}: ${p[1]}`);
+ const text='СБОРКА PC BUILDER — '+build.name+'\n'+lines.join('\n')+'\nИтого: '+build.price.toLocaleString('ru-RU')+' ₽';
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert('Сборка сохранена в буфер обмена!')).catch(()=>fallbackCopy(text))}else fallbackCopy(text);
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+
+function rub(value){return value.toLocaleString('ru-RU')+' ₽'}
+function renderBuilder(){
+ const root=document.getElementById('builderFields'); if(!root)return;
+ root.innerHTML=Object.keys(componentCatalog).map(key=>{
+  const options=componentCatalog[key].map((item,i)=>{
+   let mark='';
+   if(compatMode){mark=isCompatibleWithChoice(key,item)?'✓ ':'⚠ ';}
+   return `<option value="${i}" class="${compatMode?(isCompatibleWithChoice(key,item)?'compat-yes':'compat-no'):''}" ${builderChoice[key]===i?'selected':''}>${mark}${escapeHtml(item.name)} — ${rub(item.price)}</option>`;
+  }).join('');
+  const chosen=componentCatalog[key][builderChoice[key]];
+  const hint=componentHints[key]||'';
+  return `<div class="part-field${compatMode?' compat-on':''}"><div class="part-label"><label for="part-${key}">${componentLabels[key]}</label><span class="help" tabindex="0">?<span class="tip">${escapeHtml(hint)}</span></span></div><select id="part-${key}" onchange="changePart('${key}',this.value)">${options}</select><span class="part-price">${rub(chosen.price)}</span></div>`;
+ }).join('');
+ updateBuilderSummary();
+}
+function changePart(key,value){builderChoice[key]=Number(value);hideBuildWarning();renderBuilder()}
+function getBuilderIssues(){
+ const c=Object.fromEntries(Object.keys(componentCatalog).map(k=>[k,componentCatalog[k][builderChoice[k]]]));
+ const issues=[],notes=[];
+ if(c.cpu.socket!==c.board.socket)issues.push(`Сокет не совпадает: процессор ${c.cpu.socket}, плата ${c.board.socket}.`);
+ if(c.board.memory!==c.ram.type)issues.push(`Тип памяти не совпадает: плата поддерживает ${c.board.memory}, выбрана ${c.ram.type}.`);
+ if(c.board.form==='ATX'&&c.case.form!=='ATX')issues.push('Материнская плата ATX не помещается в выбранный корпус mATX.');
+ if(c.gpu.length&&c.gpu.length>c.case.maxGpu)issues.push(`Видеокарта длиной ${c.gpu.length} мм может не поместиться в корпус (лимит ${c.case.maxGpu} мм).`);
+ const recommended=Math.ceil((c.cpu.tdp+c.gpu.power+180)*1.25/50)*50;
+ if(c.psu.watt<recommended)issues.push(`Мощности БП может не хватить: ориентир для этой конфигурации — около ${recommended} Вт.`);
+ if(c.cooling&&c.cooling.tdp&&c.cpu.tdp>c.cooling.tdp)issues.push(`Охлаждение рассчитано до ${c.cooling.tdp} Вт, а TDP процессора ${c.cpu.tdp} Вт — может не хватить.`);
+ if(c.gpu.price===0&&!c.cpu.igpu)issues.push('У выбранного процессора нет встроенной графики — нужна отдельная видеокарта.');
+ if(c.gpu.price===0&&c.cpu.igpu)notes.push('Выбрана сборка без отдельной видеокарты; у процессора есть встроенная графика.');
+ notes.push('Проверка ориентировочная: BIOS, размеры кулера, число разъёмов питания и конкретные ревизии компонентов нужно проверить отдельно.');
+ return {issues,notes};
+}
+function updateBuilderSummary(){
+ const chosen=Object.keys(componentCatalog).map(k=>({key:k,item:componentCatalog[k][builderChoice[k]]}));
+ const total=chosen.reduce((sum,x)=>sum+x.item.price,0);
+ document.getElementById('builderTotal').textContent=rub(total);
+ document.getElementById('builderSummary').innerHTML=chosen.map(x=>`<div class="summary-part"><span>${componentLabels[x.key]}</span><span>${escapeHtml(x.item.name)}<br>${rub(x.item.price)}</span></div>`).join('');
+ const {issues,notes}=getBuilderIssues();
+ const box=document.getElementById('compatBox');
+ box.innerHTML=issues.length?`<strong class="compat-warn">⚠ Найдены возможные проблемы совместимости</strong>${issues.map(x=>`<div>• ${escapeHtml(x)}</div>`).join('')}`:`<strong class="compat-ok">✓ Явных конфликтов по основным параметрам не найдено</strong>`;
+ box.innerHTML+=notes.map(x=>`<div>ℹ ${escapeHtml(x)}</div>`).join('');
+ renderPower();
+}
+function renderPower(){
+ const c=Object.fromEntries(Object.keys(componentCatalog).map(k=>[k,componentCatalog[k][builderChoice[k]]]));
+ const systemW=Math.round(c.cpu.tdp+c.gpu.power+180);
+ const psuW=c.psu.watt;
+ const loadPct=Math.min(100,Math.round(systemW/psuW*100));
+ const reservePct=Math.max(0,Math.round((1-systemW/psuW)*100));
+ const text=document.getElementById('powerText');
+ const status=document.getElementById('powerStatus');
+ const fill=document.getElementById('powerFill');
+ if(!text||!fill)return;
+ text.textContent='Потребление системы: ~'+systemW+' Вт из '+psuW+' Вт (запас '+reservePct+'%)';
+ let cls='good',label='Запас хороший';
+ if(systemW>psuW){cls='bad';label='БП слабоват';}
+ else if(loadPct>=85){cls='bad';label='Запас минимальный';}
+ else if(loadPct>=70){cls='mid';label='Запас средний';}
+ fill.className='power-fill '+cls;
+ fill.style.width=Math.max(4,loadPct)+'%';
+ if(status){status.textContent=label;status.style.color=cls==='good'?'#8ee0ad':cls==='mid'?'#ffcf5c':'#ff8b93';}
+}
+function copyBuild(){
+ const chosen=Object.keys(componentCatalog).map(k=>`${componentLabels[k]}: ${componentCatalog[k][builderChoice[k]].name} — ${rub(componentCatalog[k][builderChoice[k]].price)}`);
+ const total=Object.keys(componentCatalog).reduce((s,k)=>s+componentCatalog[k][builderChoice[k]].price,0);
+ const issues=getBuilderIssues().issues;
+ const textOut='МОЯ СБОРКА PC BUILDER\n'+chosen.join('\n')+'\nИтого: '+rub(total)+(issues.length?'\nПроверить совместимость:\n- '+issues.join('\n- '):'\nЯвных конфликтов по основным параметрам не найдено.');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(textOut).then(()=>alert('Сборка скопирована!')).catch(()=>fallbackCopy(textOut))}else fallbackCopy(textOut);
+}
+function fallbackCopy(value){const area=document.createElement('textarea');area.value=value;document.body.appendChild(area);area.select();try{document.execCommand('copy');alert('Сборка скопирована!')}catch(e){alert(value)}area.remove()}
+
+/* ===== СОХРАНЁННЫЕ СБОРКИ ===== */
+function loadSaved(){
+ try{return JSON.parse(localStorage.getItem('pcbuilder_saved')||'[]')}catch(e){return[]}
+}
+function persistSaved(list){localStorage.setItem('pcbuilder_saved',JSON.stringify(list))}
+function saveCurrentBuild(){
+ const list=loadSaved();
+ const total=Object.keys(componentCatalog).reduce((s,k)=>s+componentCatalog[k][builderChoice[k]].price,0);
+ const item={id:Date.now(),name:'Сборка от '+new Date().toLocaleString('ru-RU'),choice:{...builderChoice},total};
+ list.push(item);persistSaved(list);renderSaved();alert('Сборка сохранена!');
+}
+function renderSaved(){
+ const el=document.getElementById('savedList'); if(!el)return;
+ const list=loadSaved();
+ if(!list.length){el.innerHTML='<div class="saved-empty">Пока нет сохранённых сборок. Собери конфигурацию и нажми «Сохранить сборку».</div>';return}
+ el.innerHTML=list.map(item=>{
+  return `<div class="saved-item"><div class="saved-item-head"><b>${escapeHtml(item.name)}</b><span class="saved-item-price">${item.total.toLocaleString('ru-RU')} ₽</span></div><div class="saved-item-actions"><button class="saved-btn" onclick="loadSavedBuild(${item.id})">Загрузить</button><button class="saved-btn danger" onclick="deleteSavedBuild(${item.id})">Удалить</button></div></div>`;
+ }).join('');
+}
+function loadSavedBuild(id){
+ const list=loadSaved();const item=list.find(x=>x.id===id);if(!item)return;
+ builderChoice={...item.choice};hideBuildWarning();renderBuilder();alert('Сборка загружена в конструктор.');
+}
+function deleteSavedBuild(id){
+ const list=loadSaved().filter(x=>x.id!==id);persistSaved(list);renderSaved();
+}
+
+renderBuilder();
+updateBudget(60000);
+renderSaved();
+</script>
+</body>
+</html>
